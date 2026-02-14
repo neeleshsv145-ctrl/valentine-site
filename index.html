@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Kunjal 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top,#2b1055,#1a062e);
+  overflow:hidden;
+  color:white;
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:#1a062e;
+  z-index:5;
+}
+
+input{
+  padding:12px 20px;
+  border-radius:30px;
+  border:none;
+  margin-top:15px;
+  outline:none;
+}
+
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  margin-top:15px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff758f;
+}
+
+/* ENVELOPE */
+#envelopeContainer{
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100%;
+  justify-content:center;
+  align-items:center;
+}
+
+.envelope{
+  width:220px;
+  height:140px;
+  background:#ffccd5;
+  position:relative;
+  cursor:pointer;
+  border-radius:6px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.flap{
+  width:0;
+  height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-bottom:70px solid #ff8fa3;
+  position:absolute;
+  top:-70px;
+  left:0;
+  transition:1s;
+}
+
+.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* LETTER */
+#letter{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:85%;
+  max-width:700px;
+  max-height:80vh;
+  overflow:auto;
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.1);
+  box-shadow:0 0 40px rgba(255,77,109,0.5);
+  animation:fadeIn 1.5s ease;
+  z-index:3;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translate(-50%,-45%);}
+  to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+.name{
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+  color:#ffccd5;
+  margin-bottom:20px;
+}
+
+/* Roses behind */
+.rose{
+  position:fixed;
+  font-size:20px;
+  animation:fall linear infinite;
+  z-index:1;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh);}
+}
+
+p{
+  line-height:1.8;
+  font-weight:300;
+}
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+  <h2>Enter the Secret Key 💌</h2>
+  <input type="password" id="passwordInput" placeholder="Password">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="envelopeContainer">
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+  </div>
+</div>
+
+<div id="letter">
+  <div class="name">Kunjal ❤️</div>
+
+  <p>
+  Happy Valentine’s Day, my love ❤️  
+  It feels so special that our very first Valentine in life is with each other.  
+  Out of all the people in this world, we found each other — different languages, different family backgrounds… yet somehow it feels like pure filmy pyaar. And that itself feels like destiny.
+  </p>
+
+  <p>
+  You’re not just my girlfriend, you’re my peace, my late-night thoughts, my biggest smile, and the reason my heart feels so full.  
+  I don’t know what the future holds, but I know I want to walk into it holding your hand.  
+  Thank you for choosing me. I love you more than I can ever prove in words.
+  </p>
+
+  <p>
+  And love ❤️ don’t worry so much about your career, okay? Everything is going to be fine.  
+  You’re hardworking, smart, and stronger than you think.  
+  Trust the process and trust yourself.
+  </p>
+
+  <p>
+  I believe in you completely — even on the days you don’t believe in yourself.  
+  Whatever happens, I’m always on your side.
+  </p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword(){
+  var password=document.getElementById("passwordInput").value;
+  if(password==="Rowdybhas@143"){
+    document.getElementById("passwordScreen").style.display="none";
+    document.getElementById("envelopeContainer").style.display="flex";
+  }else{
+    alert("Wrong password 💔");
+  }
+}
+
+function openLetter(){
+  document.querySelector(".envelope").classList.add("open");
+  setTimeout(function(){
+    document.getElementById("letter").style.display="block";
+    document.getElementById("bgMusic").play();
+    startRoses();
+  },800);
+}
+
+function startRoses(){
+  for(let i=0;i<25;i++){
+    let r=document.createElement("div");
+    r.classList.add("rose");
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(r);
+  }
+}
+</script>
+
+</body>
+</html>
